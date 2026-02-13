@@ -1,0 +1,11 @@
+{
+  "name": "post-event-thanks",
+  "description": "Send thank-you messages to guests after an event concludes. Triggers the day after an event's date.",
+  "schedule": "0 11 * * *",
+  "enabled": true,
+  "context": "Check for events that occurred yesterday and are now in 'completed' status. Send personalized thank-you messages to all confirmed guests who attended. The message should feel genuine and personal, not templated. If the host provided specific thank-you notes for individual guests, incorporate those. Also send the host a summary of the event (attendance rate, any notable moments logged).",
+  "config": {
+    "send_delay_hours": 14,
+    "include_host_summary": true
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "chatelaine",
+  "version": "0.1.0",
+  "display_name": "Chatelaine",
+  "description": "A Lobster Skin for social hosting — planning parties, dating events, galas, weddings, fundraisers, and any gathering that demands careful guest curation and gracious coordination.",
+  "author": "SiderealPress",
+  "license": "MIT",
+  "homepage": "https://github.com/SiderealPress/chatelaine",
+  "lobster_version": ">=0.1.0",
+
+  "layers": {
+    "identity": {
+      "soul": "skin/identity/SOUL.md",
+      "claude_md_append": "skin/identity/CLAUDE_APPEND.md"
+    },
+
+    "memory": {
+      "schema": "skin/memory/schema.json",
+      "seed_tags": ["event", "guest", "venue", "rsvp", "dietary", "seating", "compatibility"]
+    },
+
+    "tools": {
+      "mcp_config": "skin/tools/mcp-config.json",
+      "tool_definitions": "skin/tools/definitions/"
+    },
+
+    "jobs": {
+      "scheduled": "skin/jobs/"
+    },
+
+    "knowledge": {
+      "documents": "skin/knowledge/"
+    },
+
+    "ui": {
+      "theme": "skin/ui/theme.json",
+      "pages": "skin/ui/pages/"
+    }
+  },
+
+  "install": {
+    "pre_install": "scripts/pre-install.sh",
+    "post_install": "scripts/post-install.sh",
+    "uninstall": "scripts/uninstall.sh"
+  },
+
+  "metadata": {
+    "tags": ["social", "events", "hosting", "planning", "hospitality"],
+    "category": "hospitality",
+    "icon": "champagne_glass",
+    "color": "#C9A96E"
+  }
+}

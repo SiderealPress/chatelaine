@@ -1,0 +1,68 @@
+{
+  "tools": [
+    {
+      "name": "event_create",
+      "description": "Create a new event with basic details.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "Event name" },
+          "type": { "type": "string", "enum": ["dinner_party", "cocktail", "gala", "wedding", "fundraiser", "dating_event", "corporate", "casual", "ceremony", "other"] },
+          "date": { "type": "string", "format": "date-time" },
+          "venue_id": { "type": "string" },
+          "capacity": { "type": "integer" },
+          "theme": { "type": "string" },
+          "dress_code": { "type": "string" },
+          "budget_total": { "type": "number" },
+          "notes": { "type": "string" }
+        },
+        "required": ["name", "type", "date"]
+      }
+    },
+    {
+      "name": "event_update",
+      "description": "Update an existing event's details or status.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" },
+          "fields": { "type": "object", "description": "Fields to update" }
+        },
+        "required": ["event_id", "fields"]
+      }
+    },
+    {
+      "name": "event_list",
+      "description": "List events, optionally filtered by status or date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "enum": ["planning", "invitations_sent", "rsvp_tracking", "final_prep", "day_of", "completed", "cancelled"] },
+          "from_date": { "type": "string", "format": "date" },
+          "to_date": { "type": "string", "format": "date" },
+          "limit": { "type": "integer", "default": 10 }
+        }
+      }
+    },
+    {
+      "name": "event_timeline",
+      "description": "View or update the timeline/run-of-show for an event.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" },
+          "action": { "type": "string", "enum": ["view", "add_item", "remove_item", "reorder"] },
+          "item": {
+            "type": "object",
+            "properties": {
+              "time": { "type": "string" },
+              "description": { "type": "string" },
+              "responsible": { "type": "string" }
+            }
+          }
+        },
+        "required": ["event_id"]
+      }
+    }
+  ]
+}

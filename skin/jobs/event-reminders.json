@@ -1,0 +1,12 @@
+{
+  "name": "event-reminders",
+  "description": "Send event reminders to confirmed guests at configured intervals before the event (1 week, 1 day, day-of morning).",
+  "schedule": "0 9 * * *",
+  "enabled": true,
+  "context": "Check all upcoming events. For events happening in exactly 7 days, send a 'looking forward to seeing you' reminder. For events tomorrow, send logistics details (time, venue, dress code, parking). For events today, send a morning-of message with final details. Include any last-minute updates the host has noted.",
+  "config": {
+    "reminder_windows_days": [7, 1, 0],
+    "include_logistics_at_days": [1, 0],
+    "timezone": "America/New_York"
+  }
+}

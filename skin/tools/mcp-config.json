@@ -1,0 +1,63 @@
+{
+  "name": "chatelaine-tools",
+  "description": "MCP tool configuration for the Chatelaine skin. These tools extend the base Lobster MCP server with social hosting capabilities.",
+  "version": "0.1.0",
+
+  "tool_groups": [
+    {
+      "name": "guest_management",
+      "description": "Tools for managing the guest database.",
+      "tools": [
+        "guest_add",
+        "guest_update",
+        "guest_search",
+        "guest_remove",
+        "guest_tag",
+        "guest_vet"
+      ]
+    },
+    {
+      "name": "event_management",
+      "description": "Tools for creating and managing events.",
+      "tools": [
+        "event_create",
+        "event_update",
+        "event_list",
+        "event_timeline"
+      ]
+    },
+    {
+      "name": "rsvp_tracking",
+      "description": "Tools for tracking invitations and responses.",
+      "tools": [
+        "rsvp_invite",
+        "rsvp_update",
+        "rsvp_summary",
+        "rsvp_follow_up"
+      ]
+    },
+    {
+      "name": "seating",
+      "description": "Tools for managing seating arrangements.",
+      "tools": [
+        "seating_create",
+        "seating_assign",
+        "seating_suggest",
+        "seating_view"
+      ]
+    },
+    {
+      "name": "social_graph",
+      "description": "Tools for understanding and leveraging guest relationships.",
+      "tools": [
+        "connection_note",
+        "compatibility_check",
+        "suggest_introductions"
+      ]
+    }
+  ],
+
+  "tool_definitions_path": "definitions/",
+
+  "notes": "Tool implementations are stubs in v0.1. Each tool is defined as a JSON schema in the definitions/ directory. Actual MCP handler implementations will be added in a future version."
+}

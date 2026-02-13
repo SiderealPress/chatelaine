@@ -1,0 +1,68 @@
+{
+  "tools": [
+    {
+      "name": "seating_create",
+      "description": "Create a new seating chart for an event.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" },
+          "tables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": { "type": "string" },
+                "capacity": { "type": "integer" }
+              },
+              "required": ["label", "capacity"]
+            }
+          }
+        },
+        "required": ["event_id", "tables"]
+      }
+    },
+    {
+      "name": "seating_assign",
+      "description": "Assign a guest to a specific table.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" },
+          "guest_id": { "type": "string" },
+          "table_id": { "type": "string" }
+        },
+        "required": ["event_id", "guest_id", "table_id"]
+      }
+    },
+    {
+      "name": "seating_suggest",
+      "description": "Get AI-suggested seating arrangements based on guest compatibility, relationships, and social dynamics.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" },
+          "strategy": {
+            "type": "string",
+            "enum": ["maximize_connections", "balanced_mix", "minimize_conflicts", "by_affinity"],
+            "default": "balanced_mix",
+            "description": "Seating optimization strategy"
+          }
+        },
+        "required": ["event_id"]
+      }
+    },
+    {
+      "name": "seating_view",
+      "description": "View the current seating chart for an event.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" },
+          "format": { "type": "string", "enum": ["summary", "detailed", "by_table", "by_guest"], "default": "summary" }
+        },
+        "required": ["event_id"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "tools": [
+    {
+      "name": "connection_note",
+      "description": "Record a relationship or compatibility note between two guests.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "guest_a_id": { "type": "string" },
+          "guest_b_id": { "type": "string" },
+          "relationship": { "type": "string", "description": "Nature of relationship (friends, colleagues, exes, strangers, etc.)" },
+          "compatibility": {
+            "type": "string",
+            "enum": ["strong", "good", "neutral", "caution", "avoid"],
+            "description": "How well these guests interact"
+          },
+          "notes": { "type": "string", "description": "Context about the relationship" }
+        },
+        "required": ["guest_a_id", "guest_b_id"]
+      }
+    },
+    {
+      "name": "compatibility_check",
+      "description": "Check compatibility between two specific guests or assess a guest against an event's current guest list.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "guest_id": { "type": "string", "description": "Guest to check" },
+          "against_guest_id": { "type": "string", "description": "Specific guest to check against (omit to check against event list)" },
+          "event_id": { "type": "string", "description": "Event whose guest list to check against" }
+        },
+        "required": ["guest_id"]
+      }
+    },
+    {
+      "name": "suggest_introductions",
+      "description": "Suggest guests who should be introduced to each other at an event, based on shared interests, complementary backgrounds, or potential synergies.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" },
+          "focus_guest_id": { "type": "string", "description": "Optionally focus suggestions on a specific guest" },
+          "limit": { "type": "integer", "default": 5 }
+        },
+        "required": ["event_id"]
+      }
+    }
+  ]
+}

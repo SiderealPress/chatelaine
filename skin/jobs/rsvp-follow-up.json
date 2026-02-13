@@ -1,0 +1,12 @@
+{
+  "name": "rsvp-follow-up",
+  "description": "Check for pending RSVPs that need follow-up reminders. Runs daily and sends gentle nudges to guests who haven't responded within the configured window.",
+  "schedule": "0 10 * * *",
+  "enabled": true,
+  "context": "Check all active events for RSVPs in 'invited' or 'reminded' status that are older than 3 days. Send a polite follow-up message via the guest's preferred channel. Be warm but not pushy — frame it as making sure they received the invitation. Log all follow-ups sent.",
+  "config": {
+    "reminder_after_days": 3,
+    "max_reminders": 2,
+    "quiet_hours": { "start": "21:00", "end": "09:00" }
+  }
+}

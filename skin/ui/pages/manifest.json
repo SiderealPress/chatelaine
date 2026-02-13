@@ -1,0 +1,46 @@
+{
+  "pages": [
+    {
+      "id": "dashboard",
+      "path": "/",
+      "title": "Dashboard",
+      "description": "Overview of upcoming events, pending RSVPs, and action items.",
+      "status": "stub"
+    },
+    {
+      "id": "events",
+      "path": "/events",
+      "title": "Events",
+      "description": "List and manage all events.",
+      "status": "stub"
+    },
+    {
+      "id": "event_detail",
+      "path": "/events/:id",
+      "title": "Event Detail",
+      "description": "Full event view with guest list, seating chart, timeline, and RSVP tracking.",
+      "status": "stub"
+    },
+    {
+      "id": "guests",
+      "path": "/guests",
+      "title": "Guest Directory",
+      "description": "Searchable directory of all known guests with profiles and social notes.",
+      "status": "stub"
+    },
+    {
+      "id": "guest_profile",
+      "path": "/guests/:id",
+      "title": "Guest Profile",
+      "description": "Individual guest profile with event history, dietary info, and compatibility notes.",
+      "status": "stub"
+    },
+    {
+      "id": "seating",
+      "path": "/events/:id/seating",
+      "title": "Seating Chart",
+      "description": "Visual seating chart editor with drag-and-drop and AI suggestions.",
+      "status": "stub"
+    }
+  ]
+}

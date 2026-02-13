@@ -1,0 +1,11 @@
+{
+  "name": "event-prep-checklist",
+  "description": "Generate and track preparation checklists for upcoming events. Sends the host a daily prep update for events within the next 14 days.",
+  "schedule": "0 8 * * *",
+  "enabled": true,
+  "context": "For events happening within the next 14 days, generate a preparation checklist based on event type and current status. Flag any items that are overdue or need attention (unconfirmed vendors, missing dietary info from confirmed guests, unseated guests, etc.). Send a concise daily briefing to the host.",
+  "config": {
+    "lookahead_days": 14,
+    "escalation_threshold_days": 3
+  }
+}

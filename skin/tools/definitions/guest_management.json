@@ -1,0 +1,96 @@
+{
+  "tools": [
+    {
+      "name": "guest_add",
+      "description": "Add a new guest to the database. Captures core contact info and social notes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "Full name of the guest" },
+          "preferred_name": { "type": "string", "description": "How they prefer to be addressed" },
+          "email": { "type": "string", "description": "Email address" },
+          "phone": { "type": "string", "description": "Phone number" },
+          "social_notes": { "type": "string", "description": "Notes about personality, interests, conversation style" },
+          "dietary_restrictions": { "type": "array", "items": { "type": "string" } },
+          "allergies": { "type": "array", "items": { "type": "string" } },
+          "vouched_by": { "type": "string", "description": "Who is vouching for this guest" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["name"]
+      }
+    },
+    {
+      "name": "guest_update",
+      "description": "Update an existing guest's information.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "guest_id": { "type": "string", "description": "Guest identifier" },
+          "fields": { "type": "object", "description": "Fields to update (any guest schema field)" }
+        },
+        "required": ["guest_id", "fields"]
+      }
+    },
+    {
+      "name": "guest_search",
+      "description": "Search the guest database by name, tags, dietary needs, or other criteria.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "Search query (name, tag, or free text)" },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "tags": { "type": "array", "items": { "type": "string" } },
+              "vetting_status": { "type": "string" },
+              "dietary": { "type": "string" }
+            }
+          },
+          "limit": { "type": "integer", "default": 20 }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "guest_remove",
+      "description": "Remove a guest from the database.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "guest_id": { "type": "string" }
+        },
+        "required": ["guest_id"]
+      }
+    },
+    {
+      "name": "guest_tag",
+      "description": "Add or remove tags from a guest.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "guest_id": { "type": "string" },
+          "add_tags": { "type": "array", "items": { "type": "string" } },
+          "remove_tags": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["guest_id"]
+      }
+    },
+    {
+      "name": "guest_vet",
+      "description": "Update the vetting status of a guest. Used in the guest curation workflow.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "guest_id": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["unvetted", "vouched", "approved", "declined", "flagged"]
+          },
+          "vouched_by": { "type": "string", "description": "Who is vouching (if status is vouched)" },
+          "reason": { "type": "string", "description": "Reason for status change" }
+        },
+        "required": ["guest_id", "status"]
+      }
+    }
+  ]
+}

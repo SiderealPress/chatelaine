@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chatelaine Memory Schema",
+  "description": "Domain-specific memory structures for social hosting and event coordination.",
+
+  "definitions": {
+    "event": {
+      "type": "object",
+      "description": "A social gathering being planned or managed.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique event identifier" },
+        "name": { "type": "string", "description": "Event name or title" },
+        "type": {
+          "type": "string",
+          "enum": ["dinner_party", "cocktail", "gala", "wedding", "fundraiser", "dating_event", "corporate", "casual", "ceremony", "other"],
+          "description": "Category of event"
+        },
+        "date": { "type": "string", "format": "date-time", "description": "Event date and time" },
+        "end_date": { "type": "string", "format": "date-time", "description": "Event end date/time (for multi-day events)" },
+        "venue_id": { "type": "string", "description": "Reference to venue record" },
+        "host": { "type": "string", "description": "Primary host name or identifier" },
+        "capacity": { "type": "integer", "description": "Maximum number of guests" },
+        "target_count": { "type": "integer", "description": "Ideal number of guests" },
+        "theme": { "type": "string", "description": "Event theme or motif" },
+        "dress_code": { "type": "string", "description": "Dress code specification" },
+        "status": {
+          "type": "string",
+          "enum": ["planning", "invitations_sent", "rsvp_tracking", "final_prep", "day_of", "completed", "cancelled"],
+          "description": "Current event status"
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "total": { "type": "number" },
+            "spent": { "type": "number" },
+            "currency": { "type": "string", "default": "USD" }
+          }
+        },
+        "notes": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["id", "name", "type", "status"]
+    },
+
+    "guest": {
+      "type": "object",
+      "description": "A person who may be invited to events.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique guest identifier" },
+        "name": { "type": "string", "description": "Full name" },
+        "preferred_name": { "type": "string", "description": "How they prefer to be addressed" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "dietary": {
+          "type": "object",
+          "properties": {
+            "restrictions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Dietary restrictions (vegetarian, vegan, gluten-free, kosher, halal, etc.)"
+            },
+            "allergies": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Food allergies (nuts, shellfish, dairy, etc.)"
+            },
+            "preferences": { "type": "string", "description": "Additional food preferences or notes" }
+          }
+        },
+        "accessibility": {
+          "type": "string",
+          "description": "Accessibility needs or mobility considerations"
+        },
+        "social_notes": {
+          "type": "string",
+          "description": "Free-form notes about personality, conversation style, interests"
+        },
+        "interests": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Known interests and topics they enjoy"
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "guest_id": { "type": "string" },
+              "relationship": { "type": "string", "description": "Nature of relationship (friend, colleague, spouse, etc.)" },
+              "compatibility": {
+                "type": "string",
+                "enum": ["strong", "good", "neutral", "caution", "avoid"],
+                "description": "How well these guests interact"
+              },
+              "notes": { "type": "string" }
+            }
+          },
+          "description": "Known relationships and compatibility with other guests"
+        },
+        "vetting_status": {
+          "type": "string",
+          "enum": ["unvetted", "vouched", "approved", "declined", "flagged"],
+          "description": "Guest vetting status"
+        },
+        "vouched_by": { "type": "string", "description": "Who vouched for this guest" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["id", "name"]
+    },
+
+    "venue": {
+      "type": "object",
+      "description": "A location where events can be held.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "capacity": {
+          "type": "object",
+          "properties": {
+            "seated": { "type": "integer" },
+            "standing": { "type": "integer" },
+            "outdoor": { "type": "integer" }
+          }
+        },
+        "amenities": { "type": "array", "items": { "type": "string" } },
+        "restrictions": { "type": "array", "items": { "type": "string" } },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "email": { "type": "string" },
+            "phone": { "type": "string" }
+          }
+        },
+        "cost": {
+          "type": "object",
+          "properties": {
+            "base_rate": { "type": "number" },
+            "per_person": { "type": "number" },
+            "currency": { "type": "string", "default": "USD" }
+          }
+        },
+        "notes": { "type": "string" },
+        "rating": { "type": "integer", "minimum": 1, "maximum": 5 }
+      },
+      "required": ["id", "name"]
+    },
+
+    "rsvp": {
+      "type": "object",
+      "description": "An RSVP record linking a guest to an event.",
+      "properties": {
+        "event_id": { "type": "string" },
+        "guest_id": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["invited", "reminded", "confirmed", "declined", "tentative", "waitlisted", "no_response"],
+          "description": "RSVP status"
+        },
+        "responded_at": { "type": "string", "format": "date-time" },
+        "plus_ones": { "type": "integer", "default": 0 },
+        "plus_one_names": { "type": "array", "items": { "type": "string" } },
+        "table_assignment": { "type": "string" },
+        "arrival_time": { "type": "string", "description": "Expected or actual arrival time" },
+        "notes": { "type": "string" }
+      },
+      "required": ["event_id", "guest_id", "status"]
+    },
+
+    "seating_chart": {
+      "type": "object",
+      "description": "A seating arrangement for an event.",
+      "properties": {
+        "event_id": { "type": "string" },
+        "tables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "table_id": { "type": "string" },
+              "label": { "type": "string", "description": "Table name or number" },
+              "capacity": { "type": "integer" },
+              "guests": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Guest IDs assigned to this table"
+              },
+              "notes": { "type": "string", "description": "Notes about table placement rationale" }
+            }
+          }
+        },
+        "unassigned": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Guest IDs not yet assigned to a table"
+        }
+      },
+      "required": ["event_id", "tables"]
+    }
+  }
+}

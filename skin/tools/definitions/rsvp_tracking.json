@@ -1,0 +1,59 @@
+{
+  "tools": [
+    {
+      "name": "rsvp_invite",
+      "description": "Send an invitation to a guest for an event. Records the RSVP as 'invited' status.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" },
+          "guest_id": { "type": "string" },
+          "message": { "type": "string", "description": "Custom invitation message" },
+          "allow_plus_ones": { "type": "integer", "default": 0, "description": "Number of plus-ones allowed" },
+          "channel": { "type": "string", "enum": ["telegram", "email", "sms"], "description": "Delivery channel" }
+        },
+        "required": ["event_id", "guest_id"]
+      }
+    },
+    {
+      "name": "rsvp_update",
+      "description": "Update an RSVP status (e.g., when a guest confirms or declines).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" },
+          "guest_id": { "type": "string" },
+          "status": { "type": "string", "enum": ["confirmed", "declined", "tentative", "waitlisted"] },
+          "plus_ones": { "type": "integer" },
+          "plus_one_names": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        },
+        "required": ["event_id", "guest_id", "status"]
+      }
+    },
+    {
+      "name": "rsvp_summary",
+      "description": "Get a summary of RSVPs for an event: confirmed, declined, pending, waitlisted counts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" }
+        },
+        "required": ["event_id"]
+      }
+    },
+    {
+      "name": "rsvp_follow_up",
+      "description": "Send a follow-up reminder to guests who haven't responded.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" },
+          "guest_ids": { "type": "array", "items": { "type": "string" }, "description": "Specific guests to follow up with (omit for all non-responders)" },
+          "message": { "type": "string", "description": "Custom follow-up message" }
+        },
+        "required": ["event_id"]
+      }
+    }
+  ]
+}
